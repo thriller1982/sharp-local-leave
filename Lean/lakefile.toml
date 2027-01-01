@@ -1,6 +1,6 @@
 name = "sharp-local-leave"
 version = "0.1.0"
-defaultTargets = ["Obstruction", "Witness"]
+defaultTargets = ["Cut", "Obstruction", "Witness"]
 
 [[require]]
 name = "mathlib"
@@ -44,3 +44,6 @@ name = "Witness"
 
 [[lean_lib]]
 name = "Obstruction"
+
+[[lean_lib]]
+name = "Cut"

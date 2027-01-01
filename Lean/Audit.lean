@@ -1,3 +1,4 @@
+import Cut
 import Obstruction
 import Witness
 import Packing
@@ -33,3 +34,7 @@ import Endpoint
 
 #print axioms LocalLeave.obstruction
 #print axioms LocalLeave.mean_obstruction
+
+#print axioms LocalLeave.finite_cut
+#print axioms LocalLeave.block_obstruction
+#print axioms LocalLeave.block_deficit

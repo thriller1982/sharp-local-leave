@@ -21,11 +21,11 @@ jobs:
           use-mathlib-cache: "true"
           use-github-cache: "false"
           build: "true"
-          build-args: "Witness Obstruction"
+          build-args: "Witness Obstruction Cut"
       - name: Audit dependencies
         working-directory: Lean
         run: |
           set -euo pipefail
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
-          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.txt")" -eq 26
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.txt")" -eq 29
           ! grep -E 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/axioms.txt"
