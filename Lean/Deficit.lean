@@ -161,6 +161,34 @@ theorem weighted_dual (b : E → ℝ) (hb : ∀ e, 0 ≤ b e)
       (mul_nonpos_of_nonpos_of_nonneg (by linarith [hhead e]) (sq_nonneg _)))))
   linarith
 
+/-- Maximal admissible credit for an occurrence, even with zero capacities. -/
+def credit (b : E → ℝ) (t : T) (i : Fin 3) : ℝ :=
+  min (b (G.edge t (i+1))) (b (G.edge t (i+2)))
+
+theorem credit_iff (b : E → ℝ) (t : T) (i : Fin 3) (u : ℝ) :
+    u ≤ G.credit b t i ↔ ∀ j, i ≠ j → u ≤ b (G.edge t j) := by
+  unfold credit
+  rw [le_min_iff]
+  constructor
+  · intro h j hij
+    have alt : j = i+1 ∨ j = i+2 := by
+      fin_cases i <;> fin_cases j <;> first | exact False.elim (hij rfl) | exact Or.inl rfl | exact Or.inr rfl
+    rcases alt with rfl | rfl
+    · exact h.1
+    · exact h.2
+  · intro h
+    exact ⟨h _ (by fin_cases i <;> decide), h _ (by fin_cases i <;> decide)⟩
+
+theorem credit_dual (b : E → ℝ) (hb : ∀ e, 0 ≤ b e)
+    (bal : G.Circulation b)
+    (htail : ∀ e, 2 * G.tailSum b (G.tail e) ≤ 3 * G.localMass (G.credit b) e)
+    (hhead : ∀ e, 2 * G.tailSum b (G.head e) ≤ 3 * G.localMass (G.credit b) e)
+    (c : E → ℝ) (htri : ∀ t, (∑ i, c (G.edge t i)) ≤ 0) :
+    (∑ e, c e * b e) ≤ 0 :=
+  G.weighted_dual b hb bal (G.credit b) (fun _ _ => le_min (hb _) (hb _))
+    (fun t i j hij => (G.credit_iff b t i _).mp le_rfl j hij) htail hhead c htri
+
 end FractionalTripartite.DirectedTriangles
 end
 end
+

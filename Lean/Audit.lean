@@ -4,3 +4,5 @@ import Endpoint
 #print axioms FractionalTripartite.DirectedTriangles.weighted_dual
 #print axioms LocalLeave.endpoint_one
 #print axioms LocalLeave.endpoint_seven
+#print axioms FractionalTripartite.DirectedTriangles.credit_iff
+#print axioms FractionalTripartite.DirectedTriangles.credit_dual
