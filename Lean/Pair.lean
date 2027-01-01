@@ -41,8 +41,14 @@ public theorem active_pair (rev : E ≃ E)
       simp [cs]
     simp only [potential,yt]
     congr 1
-    simp only [y,mul_add,← mul_div_assoc,mul_sub,sum_add_distrib,sum_div,sum_sub_distrib,h]
-    ring
+    have heq : 2 * (∑ i, c i * y i) =
+        (∑ i, c i * x i) + ∑ i, c i * x (rev.symm i) := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply sum_congr rfl
+      intro i _
+      unfold y
+      ring
+    linarith
   let r (i : E) : ℝ := (if i=e then -1 else 0) + (if i=rev e then -1 else 0)
   have dot (f : E → ℝ) : (∑ i, r i * f i) = -f e - f (rev e) := by
     simp [r,add_mul,ite_mul,sum_add_distrib,sub_eq_add_neg]
