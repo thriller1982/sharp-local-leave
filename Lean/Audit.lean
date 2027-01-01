@@ -1,3 +1,4 @@
+import Witness
 import Packing
 import Exact
 import SharpDual
@@ -25,3 +26,6 @@ import Endpoint
 #print axioms FractionalTripartite.DirectedTriangles.normalized_packing
 #print axioms FractionalTripartite.DirectedTriangles.unit_norm_bound
 #print axioms FractionalTripartite.DirectedTriangles.fractional_packing
+#print axioms FractionalTripartite.DirectedTriangles.sharp_packing
+#print axioms FractionalTripartite.DirectedTriangles.attained
+#print axioms FractionalTripartite.DirectedTriangles.factor_optimal

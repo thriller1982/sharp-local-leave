@@ -1,6 +1,6 @@
 name = "sharp-local-leave"
 version = "0.1.0"
-defaultTargets = ["Packing"]
+defaultTargets = ["Witness"]
 
 [[require]]
 name = "mathlib"
@@ -35,3 +35,9 @@ name = "Separation"
 
 [[lean_lib]]
 name = "Packing"
+
+[[lean_lib]]
+name = "Symmetric"
+
+[[lean_lib]]
+name = "Witness"

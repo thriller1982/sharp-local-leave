@@ -18,6 +18,6 @@ Run `python check.py` with Python 3.9 or newer and assertions enabled. It checks
 
 The paper extends the [local criterion](https://doi.org/10.5281/zenodo.25820617) and the [partial Steiner packing argument](https://doi.org/10.5281/zenodo.25839191). The Lean companion to [Traverso Gianini, Paper D](https://doi.org/10.5281/zenodo.25852581) goes beyond the printed Lemma 2.1. Its [weighted_dual](https://github.com/jtraverso/dense-triangle-decompositions/blob/d13f4f97601ddeab55bb7f149927f05251c8fd2f/preprints/DEMAND/05_formalization/lean/WeightedCheck.lean#L1007-L1147) already permits nonnegative balanced arc capacities. Taking the largest allowed budget at each occurrence gives the zero-deficit dual criterion in the three-copy model. We retain the signed shortfalls to quantify the residual degrees.
 
-The [Lean development](Lean/README.md) checks the directed dual estimate, the budget specialization and the two polynomial endpoints. The full packing and sharpness theorems remain to be formalized.
+The [Lean development](Lean/README.md) proves the fractional upper bound for all real p from 1 to 7 in a paired-orientation model and proves that the factor 3/2 cannot be reduced uniformly. See the module guide for scope and remaining results.
 
 OpenAI tools assisted with discovery, proofs, checks and writing. Released under [CC BY 4.0](LICENSE).

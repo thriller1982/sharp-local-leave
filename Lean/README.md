@@ -4,10 +4,18 @@ Development branch. Lean 4.37.0, mathlib pinned in lake-manifest.json. Run `lake
 
 * Tripartite/ contains four unchanged modules from Qingyong Liu, [local criterion v1.3.0](https://doi.org/10.5281/zenodo.25820617), commit f3c495c2403cff521a7c29b6975e0728d0c96d3f, CC BY 4.0.
 * Deficit.lean adapts [WeightedCheck.lean](https://github.com/jtraverso/dense-triangle-decompositions/blob/d13f4f97601ddeab55bb7f149927f05251c8fd2f/preprints/DEMAND/05_formalization/lean/WeightedCheck.lean#L1007-L1147) by Juan Pablo Traverso Gianini, [Paper D](https://doi.org/10.5281/zenodo.25852581), itself adapting Liu's circulation argument. Original notices are in notices/. The upstream weighted_dual already handles nonnegative balanced capacities and separate occurrence budgets. The minimum of the other two capacities is an admissible budget. We port the argument from Lean 4.35.0-rc3 and retain the signed deficit sum, recovering the upstream zero-deficit conclusion as a corollary.
-* Endpoint.lean treats the two denominator-cleared polynomial inequalities from Section 2. The project does not yet establish the full packing theorem, interpolation, sharpness or integral rounding in Lean.
+* Endpoint.lean treats the two denominator-cleared polynomial inequalities from Section 2.
 
 OpenAI Codex assisted with adaptation and proof development. New material is licensed under CC BY 4.0.
 
 ## Quantitative dual and exact decomposition
 
 Interpolation.lean and Sharing.lean cover real exponents through 7, including the separate p = 1 argument. Pair.lean symmetrizes a maximizing circulation and tests a feasible paired variation. SharpDual.lean combines them into a normalized dual bound with symmetric prices. Exact.lean generalizes the squared-distance argument from Liu's Tripartite/Duality.lean (same revision as above) to nonnegative capacities and obtains exact decomposition when all deficits vanish.
+
+## Fractional packing
+
+The main declaration is `FractionalTripartite.DirectedTriangles.sharp_packing` in Symmetric.lean. Represent each edge by both orientations, and each permitted triangle by its two cyclic orientations. The reversal data identify the two copies. Each orientation of an edge has the same capacity. A triangle contributes once at an outgoing arc, so summing over outgoing arcs counts the undirected residual degree once. The proof returns equal weights on opposite faces. Its conclusion is the equivalent power-sum inequality with the residual divided by 3/2 before raising it to p.
+
+The formal proof replaces the minimax argument with a squared-distance separation proof in Separation.lean. Packing.lean builds a price-dependent residual, then uses separation to find one packing that satisfies all the normalized tests. The proof treats a zero deficit vector separately. Witness.lean proves optimality over the unrestricted class by using the two orientations of a single edge.
+
+The stronger complete-graph equality construction, the directional refinement at p = 4, the full finite graph counterexample family for p > 7 and integer rounding are outside these declarations.
