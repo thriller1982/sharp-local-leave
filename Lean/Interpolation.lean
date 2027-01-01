@@ -43,11 +43,11 @@ public theorem interpolate (a b t p : ℝ) (ha : 0 < a) (hb : 0 < b)
     _ = _ := by rw [← add_mul, huv, one_mul]
 
 /-- Young's inequality charges both ends of an active edge. -/
-public theorem edge_bound {p q : ℝ} (hpq : p.HolderConjugate q)
+public theorem edge_price {p q : ℝ} (hpq : p.HolderConjugate q)
     (hp : 1 ≤ p) (hu : p ≤ 7) (a b s z w : ℝ)
     (ha : 0 < a) (hb : 0 < b) (hs : 0 ≤ s) (hz : 0 ≤ z) (hw : 0 ≤ w)
-    (hc : a^3+b^3 ≤ z+w) :
-    s*(a^2+b^2) ≤ (s^p/p + z^q/q)/a + (s^p/p + w^q/q)/b := by
+    :
+    s*((a^2+b^2)/(a^3+b^3))*(z+w) ≤ (s^p/p + z^q/q)/a + (s^p/p + w^q/q)/b := by
   let t := (a^2+b^2)/(a^3+b^3)
   have ht : 0 < t := by unfold t; positivity
   have h : t*(a^3+b^3) = a^2+b^2 := div_mul_cancel₀ _ (by positivity)
@@ -60,8 +60,7 @@ public theorem edge_bound {p q : ℝ} (hpq : p.HolderConjugate q)
     simpa only [div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm] using hy'
   apply le_of_mul_le_mul_left _ (mul_pos ha hb)
   calc
-    _ = (a*b*s*t)*(a^3+b^3) := by rw [mul_assoc (a*b*s) t, h]; ring
-    _ ≤ (a*b*s*t)*(z+w) := mul_le_mul_of_nonneg_left hc (by positivity)
+    _ = (a*b*s*t)*(z+w) := by unfold t; ring
     _ = b*(s*(t*a)*z)+a*(s*(t*b)*w) := by ring
     _ ≤ b*((s^p/p)*(t*a)^p+z^q/q)+a*((s^p/p)*(t*b)^p+w^q/q) :=
       add_le_add (mul_le_mul_of_nonneg_left (hy a z ha hz) hb.le)
@@ -71,6 +70,19 @@ public theorem edge_bound {p q : ℝ} (hpq : p.HolderConjugate q)
       have hp0 : 0 < p := by linarith
       linarith only [mul_le_mul_of_nonneg_left hi (show 0 ≤ s^p/p by positivity)]
     _ = _ := by field_simp; ring
+
+public theorem edge_bound {p q : ℝ} (hpq : p.HolderConjugate q)
+    (hp : 1 ≤ p) (hu : p ≤ 7) (a b s z w : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (hs : 0 ≤ s) (hz : 0 ≤ z) (hw : 0 ≤ w)
+    (hc : a^3+b^3 ≤ z+w) :
+    s*(a^2+b^2) ≤ (s^p/p + z^q/q)/a + (s^p/p + w^q/q)/b := by
+  let t := (a^2+b^2)/(a^3+b^3)
+  have ht : 0 < t := by unfold t; positivity
+  have h : t*(a^3+b^3) = a^2+b^2 := div_mul_cancel₀ _ (by positivity)
+  calc
+    _ = s*t*(a^3+b^3) := by rw [mul_assoc, h]
+    _ ≤ s*t*(z+w) := mul_le_mul_of_nonneg_left hc (by positivity)
+    _ ≤ _ := edge_price hpq hp hu a b s z w ha hb hs hz hw
 
 public theorem edge_bound_one (a b s z w : ℝ)
     (ha : 0 < a) (hb : 0 < b) (hs : 0 ≤ s) (hz : z ≤ 1) (hw : w ≤ 1)

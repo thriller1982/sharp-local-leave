@@ -18,7 +18,7 @@ variable {V E T : Type*} [Fintype V] [Fintype E] [Fintype T]
 variable (G : DirectedTriangles V E T)
 
 /-- A separate budget for each occurrence of an arc in a permitted cycle. -/
-def localMass (h : T → Fin 3 → ℝ) (e : E) : ℝ :=
+@[expose] def localMass (h : T → Fin 3 → ℝ) (e : E) : ℝ :=
   ∑ t, ∑ i, if G.edge t i = e then h t i else 0
 
 
@@ -162,7 +162,7 @@ theorem weighted_dual (b : E → ℝ) (hb : ∀ e, 0 ≤ b e)
   linarith
 
 /-- Maximal admissible credit for an occurrence, even with zero capacities. -/
-def credit (b : E → ℝ) (t : T) (i : Fin 3) : ℝ :=
+@[expose] def credit (b : E → ℝ) (t : T) (i : Fin 3) : ℝ :=
   min (b (G.edge t (i+1))) (b (G.edge t (i+2)))
 
 theorem credit_iff (b : E → ℝ) (t : T) (i : Fin 3) (u : ℝ) :
@@ -191,4 +191,3 @@ theorem credit_dual (b : E → ℝ) (hb : ∀ e, 0 ≤ b e)
 end FractionalTripartite.DirectedTriangles
 end
 end
-

@@ -1,3 +1,4 @@
+import Packing
 import Exact
 import SharpDual
 import Interpolation
@@ -19,3 +20,8 @@ import Endpoint
 #print axioms FractionalTripartite.DirectedTriangles.sharp_dual
 #print axioms FractionalTripartite.DirectedTriangles.weighted_decomposition
 #print axioms FractionalTripartite.DirectedTriangles.exact_packing
+#print axioms LocalLeave.edge_price
+#print axioms FractionalTripartite.DirectedTriangles.packing_of_prices
+#print axioms FractionalTripartite.DirectedTriangles.normalized_packing
+#print axioms FractionalTripartite.DirectedTriangles.unit_norm_bound
+#print axioms FractionalTripartite.DirectedTriangles.fractional_packing

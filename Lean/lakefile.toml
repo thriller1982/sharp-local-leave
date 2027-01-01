@@ -1,6 +1,6 @@
 name = "sharp-local-leave"
 version = "0.1.0"
-defaultTargets = ["Exact", "SharpDual"]
+defaultTargets = ["Packing"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,8 @@ name = "SharpDual"
 
 [[lean_lib]]
 name = "Exact"
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Packing"
