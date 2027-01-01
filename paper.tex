@@ -22,15 +22,17 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\color{sea}\textbf{PREPRINT v1.0.0}\hfill 1 January 2027}\par
+\noindent{\small\color{sea}\textbf{REVISED PREPRINT}\hfill 1 January 2027}\par
 \vspace{4pt}\hrule\vspace{13pt}
 \noindent{\LARGE\bfseries\color{ink}Sharp local deficit bounds for triangle packings\par}
 \medskip
 \noindent{\large Qingyong Liu\quad\small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}\par}
 \medskip
-\noindent\textbf{Abstract.} We bound residual degrees in fractional triangle packings
-by local deficits. The optimal factor $3/2$ holds exactly for $1\le p\le7$
-in vertex $\ell_p$ norms. We also give an integral version with an additive error.
+\noindent\textbf{Abstract.} How much capacity must remain unused when a local triangle
+decomposition criterion fails? For each $1\le p\le7$ a fractional packing
+achieves $\ell_p$ residual degree at most $3/2$ times the local deficit norm.
+The factor is sharp and fails for every $p>7$. For unit capacities we also
+obtain an integral bound with an additive error.
 \medskip
 
 \noindent Let $G=(V,E)$ be any simple graph of order $n\ge1$, with a prescribed family
@@ -52,7 +54,7 @@ Thus each completion is credited with the smaller capacity of its
 \]
 All vector norms below are unnormalized. The packing may depend on $p$.
 
-\begin{thm}[Weighted fractional theorem]\label{frac}
+\begin{thm}[Sharp fractional deficit bound]\label{frac}
 For each $1\le p\le7$ there is a fractional packing with
 \[
  \nn{r}_p\le\tfrac32\nn{(s_v)}_p .
@@ -62,7 +64,7 @@ $\max(\{0\}\cup\{(2D_v/3-K_e)_+:e\ni v\})$.
 In particular $s=0$ suffices to meet every capacity exactly.
 \end{thm}
 
-\begin{thm}[Integral theorem]\label{int}
+\begin{thm}[Integral deficit bound]\label{int}
 For unit capacities, $1\le p\le7$ and fixed $\xi>0$, some packing of
 edge-disjoint allowed triangles has leave $L$ satisfying
 \[
@@ -78,7 +80,7 @@ At $p=1$ the uncovered edge mass is at most $\tfrac34\sum_v s_v\le
 3sn/4$ fractionally; the integral statement adds $O_\xi(n^{5/3+\xi})$.
 This does not improve the maximum-degree coefficient $27/16$ of
 Liu~\cite{P}: in fact $3/2$ fails for $p=\infty$ and for every $p>7$.
-Thus $7$ is the largest exponent admitting the universal coefficient $3/2$.
+
 
 \step{Reading the local bound.}
 For unit capacities $K_{uv}$ counts the permitted completions of $uv$,
@@ -87,19 +89,22 @@ whole vector may be much smaller than one in terms of $s$ alone. If
 only $m$ vertices meet deficient edges, the total fractional leave can
 be made at most $3ms/4$ regardless of $n$. This is a bound on total
 mass, not a guarantee that the leave is supported on those $m$ vertices.
-At zero deficit the weighted theorem requires neither strictly
-positive demands nor a nondegenerate skeleton.
+The zero-deficit dual criterion comes from the Lean companion to~\cite{D}.
 
 \newpage
 \sect{An edgewise weighted multiplier}
-We adapt the quartic calculation of Liu~\cite{L,P}. For comparison,
-Traverso Gianini~\cite[Lemma 2.1]{D} uses demands at least one and an
-unweighted count of completions. Here the credit for a completion
-depends on the two edges it would consume besides the given edge.
-This also works when some capacities vanish. If all $b_e\ge1$, then
-$K_e$ is at least the unweighted count, so our zero-deficit test
-includes the sufficient condition in~\cite[Lemma 2.1]{D}. The proof
-retains each local shortfall instead of bounding all of them by $s$.
+We use the quartic method of Liu~\cite{L,P}. Traverso Gianini's printed
+Lemma 2.1~\cite{D} assumes $b_e\ge1$ and counts completions. His Lean theorem
+\texttt{weighted\_dual} already allows nonnegative balanced arc capacities.
+Each occurrence has a budget bounded by both other capacities, so the minimum
+in $K_e$ is the largest admissible budget.
+
+To see the zero-deficit specialization, take three copies of $V$. Between
+successive copies cyclically, lift both orientations of each edge with its
+original capacity and price. Lift every allowed triangle in all six orders.
+Each copy of $v$ has incoming and outgoing mass $D_v$, and each lifted arc
+has budget sum $K_e$. The dual objective is multiplied by six. Here we keep
+the signed shortfalls and bound their contribution to the residual norms.
 
 \step{Duality.}
 Fix $p$ and its conjugate $q$ (possibly $q=\infty$). For any
@@ -323,15 +328,13 @@ coefficient must be at least $12-6\sqrt3>3/2$.
 \bibitem{P} Q. Liu, \emph{A sharp two-thirds threshold for partial Steiner triple systems},
 \href{https://doi.org/10.5281/zenodo.25839191}{v1.0.0}, Sections 2--3.
 \bibitem{D} J. P. Traverso Gianini, \emph{Sharp demand bounds for fractional triangle decompositions
-in dense simplicial complexes}, \href{https://doi.org/10.5281/zenodo.25852581}{Paper D}, Lemma 2.1.
+in dense simplicial complexes}, \href{https://doi.org/10.5281/zenodo.25852581}{Paper D}, Lemma 2.1 and \href{https://github.com/jtraverso/dense-triangle-decompositions/blob/d13f4f97601ddeab55bb7f149927f05251c8fd2f/preprints/DEMAND/05_formalization/lean/WeightedCheck.lean#L1007-L1147}{\texttt{WeightedCheck.lean}, \texttt{weighted\_dual}}.
 \bibitem{A} J. P. Traverso Gianini, \emph{Integral triangle decompositions in dense simplicial
 complexes}, \href{https://doi.org/10.5281/zenodo.24611003}{Paper A}, Section 6.
 \bibitem{GK} S. Gould and T. Kelly, \emph{Advancing the R\"odl Nibble: New bounds on matchings and
 the list chromatic index of hypergraphs}, \href{https://arxiv.org/abs/2511.11375v1}{arXiv:2511.11375v1}.
 \bibitem{S} M. Sion, \href{https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf}{On general minimax theorems}, Pacific J. Math. 8 (1958), 171--176, Theorem 3.4.
 \end{thebibliography}
-\noindent{\footnotesize OpenAI tools assisted with discovery, proofs, checks and writing. The multiplier and rounding
-adapt the cited \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} arguments;
-the capacity credits and two-point estimate are developed here.
+\noindent{\footnotesize OpenAI tools assisted with discovery, proofs, checks and writing. The weighted multiplier adapts the argument in~\cite{D}. The rounding uses~\cite{P,A,GK}.
 \copyright\ 2027 Qingyong Liu. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 \end{document}

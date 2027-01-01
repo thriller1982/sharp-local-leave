@@ -1,10 +1,10 @@
 # Sharp local deficit bounds for triangle packings
 
-Qingyong Liu · [ORCID](https://orcid.org/0009-0005-9968-512X) · Preprint v1.0.0 · 1 January 2027
+Qingyong Liu · [ORCID](https://orcid.org/0009-0005-9968-512X) · Revised draft following [v1.0.0](https://doi.org/10.5281/zenodo.25855559) · 1 January 2027
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Exact checks](check.py)
 
-For a graph with prescribed allowed triangles and arbitrary nonnegative edge capacities, we bound the residual degrees of a fractional triangle packing by local deficits in the available completions. For each p from 1 through 7, a packing exists whose residual degree vector has p-norm at most 3/2 times the p-norm of the deficit vector. The factor is optimal, and every p above 7 admits counterexamples even with unit capacities. For unit capacities the same leading bound holds for edge-disjoint triangles with a lower-order additive error on the dense scale.
+When the local decomposition criterion fails, how much edge capacity must remain unused? We bound that loss for arbitrary nonnegative capacities and prescribed families of allowed triangles. For each p from 1 through 7, a packing exists whose residual degree vector has p-norm at most 3/2 times the p-norm of the deficit vector. The factor is optimal, and every p above 7 admits counterexamples even with unit capacities. For unit capacities the same leading bound holds for edge-disjoint triangles with a lower-order additive error on the dense scale.
 
 ## The critical exponent
 
@@ -16,6 +16,8 @@ Section 2 allocates dual costs across active edges and reduces the estimate to a
 
 Run `python check.py` with Python 3.9 or newer and assertions enabled. It checks the two endpoint polynomials, the quadratic coefficient in the obstruction and small cyclic constructions. These checks cover selected calculations only. Run `pdflatex paper.tex` twice to rebuild the paper.
 
-The paper extends the [local criterion](https://doi.org/10.5281/zenodo.25820617) and the [partial Steiner packing argument](https://doi.org/10.5281/zenodo.25839191). It compares the capacity test with [Traverso Gianini, Lemma 2.1](https://doi.org/10.5281/zenodo.25852581). See the paper for the rounding inputs and references.
+The paper extends the [local criterion](https://doi.org/10.5281/zenodo.25820617) and the [partial Steiner packing argument](https://doi.org/10.5281/zenodo.25839191). The Lean companion to [Traverso Gianini, Paper D](https://doi.org/10.5281/zenodo.25852581) goes beyond the printed Lemma 2.1. Its [weighted_dual](https://github.com/jtraverso/dense-triangle-decompositions/blob/d13f4f97601ddeab55bb7f149927f05251c8fd2f/preprints/DEMAND/05_formalization/lean/WeightedCheck.lean#L1007-L1147) already permits nonnegative balanced arc capacities. Taking the largest allowed budget at each occurrence gives the zero-deficit dual criterion in the three-copy model. We retain the signed shortfalls to quantify the residual degrees.
+
+The [Lean development](Lean/README.md) checks the directed dual estimate, the budget specialization and the two polynomial endpoints. The full packing and sharpness theorems remain to be formalized.
 
 OpenAI tools assisted with discovery, proofs, checks and writing. Released under [CC BY 4.0](LICENSE).
