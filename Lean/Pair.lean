@@ -41,7 +41,7 @@ public theorem active_pair (rev : E ≃ E)
       simp [cs]
     simp only [potential,yt]
     congr 1
-    simp only [y,mul_add,mul_div_assoc',mul_sub,sum_add_distrib,sum_div,sum_sub_distrib,h]
+    simp only [y,mul_add,← mul_div_assoc,mul_sub,sum_add_distrib,sum_div,sum_sub_distrib,h]
     ring
   let r (i : E) : ℝ := (if i=e then -1 else 0) + (if i=rev e then -1 else 0)
   have dot (f : E → ℝ) : (∑ i, r i * f i) = -f e - f (rev e) := by
@@ -73,6 +73,7 @@ public theorem active_pair (rev : E ≃ E)
   rw [dot,rt] at hcost
   have hlin := dot c
   rw [cs] at hlin
-  simp_rw [mul_comm (r _)] at hcost hlin
+  simp_rw [mul_comm (r _)] at hlin
+  simp_rw [mul_comm (G.tailSum r _)] at hcost
   linarith
 end FractionalTripartite.DirectedTriangles
