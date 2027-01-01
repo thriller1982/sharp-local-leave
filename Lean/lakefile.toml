@@ -1,6 +1,6 @@
 name = "sharp-local-leave"
 version = "0.1.0"
-defaultTargets = ["SharpDual"]
+defaultTargets = ["Exact", "SharpDual"]
 
 [[require]]
 name = "mathlib"
@@ -27,3 +27,6 @@ name = "Pair"
 
 [[lean_lib]]
 name = "SharpDual"
+
+[[lean_lib]]
+name = "Exact"

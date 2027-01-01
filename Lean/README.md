@@ -7,3 +7,7 @@ Development branch. Lean 4.37.0, mathlib pinned in lake-manifest.json. Run `lake
 * Endpoint.lean treats the two denominator-cleared polynomial inequalities from Section 2. The project does not yet establish the full packing theorem, interpolation, sharpness or integral rounding in Lean.
 
 OpenAI Codex assisted with adaptation and proof development. New material is licensed under CC BY 4.0.
+
+## Quantitative dual and exact decomposition
+
+Interpolation.lean and Sharing.lean cover real exponents through 7, including the separate p = 1 argument. Pair.lean symmetrizes a maximizing circulation and tests a feasible paired variation. SharpDual.lean combines them into a normalized dual bound with symmetric prices. Exact.lean generalizes the squared-distance argument from Liu's Tripartite/Duality.lean (same revision as above) to nonnegative capacities and obtains exact decomposition when all deficits vanish.

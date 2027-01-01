@@ -1,3 +1,4 @@
+import Exact
 import SharpDual
 import Interpolation
 import Deficit
@@ -16,3 +17,5 @@ import Endpoint
 #print axioms FractionalTripartite.DirectedTriangles.local_cost_one
 #print axioms FractionalTripartite.DirectedTriangles.active_pair
 #print axioms FractionalTripartite.DirectedTriangles.sharp_dual
+#print axioms FractionalTripartite.DirectedTriangles.weighted_decomposition
+#print axioms FractionalTripartite.DirectedTriangles.exact_packing

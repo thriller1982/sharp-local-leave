@@ -23,7 +23,7 @@ public theorem sharp_dual (rev : E ≃ E)
         (∑ v, S v ^ p) ≤ 1 ∧ (∑ v, z v ^ q) ≤ 1) :
     (∑ e, c e * b e) ≤ 3/2 := by
   obtain ⟨x,hx,hcirc,hmax,h⟩ := G.deficit_dual b hb bal (G.credit b)
-    (fun _ _ => le_min (hb _) (hb _)) (fun t i j hij =>
+    (fun t i => (G.credit_iff b t i 0).mpr (fun j _ => hb _)) (fun t i j hij =>
       (G.credit_iff b t i _).mp le_rfl j hij) c htri
   have act (e : E) (he : 0 < x e) :=
     (G.active_pair rev rt rh c x cs hx hcirc hmax e he).trans (cz e)
