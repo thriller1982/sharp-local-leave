@@ -1,3 +1,4 @@
+import SharpDual
 import Interpolation
 import Deficit
 import Endpoint
@@ -10,3 +11,8 @@ import Endpoint
 #print axioms LocalLeave.interpolate
 #print axioms LocalLeave.edge_bound
 #print axioms LocalLeave.edge_bound_one
+#print axioms FractionalTripartite.DirectedTriangles.share
+#print axioms FractionalTripartite.DirectedTriangles.local_cost
+#print axioms FractionalTripartite.DirectedTriangles.local_cost_one
+#print axioms FractionalTripartite.DirectedTriangles.active_pair
+#print axioms FractionalTripartite.DirectedTriangles.sharp_dual

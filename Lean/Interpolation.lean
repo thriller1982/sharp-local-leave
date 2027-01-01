@@ -29,7 +29,7 @@ public theorem interpolate (a b t p : ℝ) (ha : 0 < a) (hb : 0 < b)
   have bound (x : ℝ) (hx : 0 < x) : x^p ≤ u*x+v*x^7 := by
     have H := (convexOn_rpow_left hx).2 (Set.mem_univ (1 : ℝ))
       (Set.mem_univ (7 : ℝ)) hu0 hv0 huv
-    simp only [smul_eq_mul, show u*1+v*7=p by unfold u v; ring,
+    simp only [smul_eq_mul,
       Real.rpow_one, show (7 : ℝ) = ((7 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] at H
     rw [show u*1+v*((7 : ℕ) : ℝ)=p by unfold u v; push_cast; ring] at H
     exact H
@@ -70,7 +70,7 @@ public theorem edge_bound {p q : ℝ} (hpq : p.HolderConjugate q)
     _ ≤ (s^p/p)*(a+b)+b*(z^q/q)+a*(w^q/q) := by
       have hp0 : 0 < p := by linarith
       linarith only [mul_le_mul_of_nonneg_left hi (show 0 ≤ s^p/p by positivity)]
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp; ring
 
 public theorem edge_bound_one (a b s z w : ℝ)
     (ha : 0 < a) (hb : 0 < b) (hs : 0 ≤ s) (hz : z ≤ 1) (hw : w ≤ 1)

@@ -1,6 +1,6 @@
 name = "sharp-local-leave"
 version = "0.1.0"
-defaultTargets = ["Deficit", "Endpoint", "Interpolation"]
+defaultTargets = ["SharpDual"]
 
 [[require]]
 name = "mathlib"
@@ -19,3 +19,11 @@ name = "Endpoint"
 
 [[lean_lib]]
 name = "Interpolation"
+[[lean_lib]]
+name = "Sharing"
+
+[[lean_lib]]
+name = "Pair"
+
+[[lean_lib]]
+name = "SharpDual"
