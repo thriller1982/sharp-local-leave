@@ -1,3 +1,4 @@
+import Interpolation
 import Deficit
 import Endpoint
 #print axioms FractionalTripartite.DirectedTriangles.deficit_dual
@@ -6,3 +7,4 @@ import Endpoint
 #print axioms LocalLeave.endpoint_seven
 #print axioms FractionalTripartite.DirectedTriangles.credit_iff
 #print axioms FractionalTripartite.DirectedTriangles.credit_dual
+#print axioms LocalLeave.interpolate
