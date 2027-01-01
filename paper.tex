@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{14,57,85}
+\definecolor{sea}{RGB}{0,102,103}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=sea,
+ pdftitle={Sharp local deficit bounds for triangle packings},
+ pdfauthor={Qingyong Liu}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\nn}[1]{\left\lVert #1\right\rVert}
+\newcommand{\step}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\setlength{\parindent}{1.2em}
+\emergencystretch=1.8em
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{ink}Triangle packings\hspace{1em}\textbar\hspace{1em}Local deficits and leave degrees}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{sea}\textbf{PREPRINT v1.0.0}\hfill 1 January 2027}\par
+\vspace{4pt}\hrule\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Sharp local deficit bounds for triangle packings\par}
+\medskip
+\noindent{\large Qingyong Liu\quad\small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}\par}
+\medskip
+\noindent\textbf{Abstract.} We bound residual degrees in fractional triangle packings
+by local deficits. The optimal factor $3/2$ holds exactly for $1\le p\le7$
+in vertex $\ell_p$ norms. We also give an integral version with an additive error.
+\medskip
+
+\noindent Let $G=(V,E)$ be any simple graph of order $n\ge1$, with a prescribed family
+$\HH$ of allowed triangles. Write $e\in T$ for edge incidence. An edge
+$e$ has capacity $b_e\ge0$. A fractional packing assigns $f_T\ge0$
+so that $\ell_e=\sum_{T\ni e}f_T\le b_e$.
+Its residual degree at $v$ is $r_v=\sum_{e\ni v}(b_e-\ell_e)$.
+Put
+\[
+ D_v=\sum_{e\ni v}b_e,\qquad
+ K_e=\sum_{T\ni e}\ \min_{g\in T\setminus\{e\}} b_g .
+\]
+In the formula for $K_e$, $T$ denotes the three edges of a triangle.
+Thus each completion is credited with the smaller capacity of its
+\emph{other two} edges. Define the deficits
+\[
+ s_{uv}=\big(\tfrac23\max(D_u,D_v)-K_{uv}\big)_+,\qquad
+ s_v=\max\big(\{0\}\cup\{s_e:e\ni v\}\big),\qquad s=\max_v s_v.
+\]
+All vector norms below are unnormalized. The packing may depend on $p$.
+
+\begin{thm}[Weighted fractional theorem]\label{frac}
+For each $1\le p\le7$ there is a fractional packing with
+\[
+ \nn{r}_p\le\tfrac32\nn{(s_v)}_p .
+\]
+At $p=4$ one can replace $s_v$ by
+$\max(\{0\}\cup\{(2D_v/3-K_e)_+:e\ni v\})$.
+In particular $s=0$ suffices to meet every capacity exactly.
+\end{thm}
+
+\begin{thm}[Integral theorem]\label{int}
+For unit capacities, $1\le p\le7$ and fixed $\xi>0$, some packing of
+edge-disjoint allowed triangles has leave $L$ satisfying
+\[
+ \nn{(\deg_L v)}_p\le\tfrac32\nn{(s_v)}_p+
+ O_\xi(n^{1/p+2/3+\xi}).
+\]
+For each fixed $p$ in this range the fractional coefficient is optimal. For $0<\xi<1/3$ the integral leading coefficient is also optimal, even for
+complete graphs with positive completion counts.
+\end{thm}
+
+\noindent
+At $p=1$ the uncovered edge mass is at most $\tfrac34\sum_v s_v\le
+3sn/4$ fractionally; the integral statement adds $O_\xi(n^{5/3+\xi})$.
+This does not improve the maximum-degree coefficient $27/16$ of
+Liu~\cite{P}: in fact $3/2$ fails for $p=\infty$ and for every $p>7$.
+Thus $7$ is the largest exponent admitting the universal coefficient $3/2$.
+
+\step{Reading the local bound.}
+For unit capacities $K_{uv}$ counts the permitted completions of $uv$,
+and $s$ is exactly the parameter in~\cite{P}. A bound in terms of the
+whole vector may be much smaller than one in terms of $s$ alone. If
+only $m$ vertices meet deficient edges, the total fractional leave can
+be made at most $3ms/4$ regardless of $n$. This is a bound on total
+mass, not a guarantee that the leave is supported on those $m$ vertices.
+At zero deficit the weighted theorem requires neither strictly
+positive demands nor a nondegenerate skeleton.
+
+\newpage
+\sect{An edgewise weighted multiplier}
+We adapt the quartic calculation of Liu~\cite{L,P}. For comparison,
+Traverso Gianini~\cite[Lemma 2.1]{D} uses demands at least one and an
+unweighted count of completions. Here the credit for a completion
+depends on the two edges it would consume besides the given edge.
+This also works when some capacities vanish. If all $b_e\ge1$, then
+$K_e$ is at least the unweighted count, so our zero-deficit test
+includes the sufficient condition in~\cite[Lemma 2.1]{D}. The proof
+retains each local shortfall instead of bounding all of them by $s$.
+
+\step{Duality.}
+Fix $p$ and its conjugate $q$ (possibly $q=\infty$). For any
+$z\ge0$ with $\nn z_q\le1$, the minimum of $\sum_v z_v r_v$ is
+the maximum of $\sum_e b_ec_e$ over
+\begin{equation}\label{dual}
+ c_{uv}\le z_u+z_v,\qquad \sum_{e\in T}c_e\le0\quad(T\in\HH).
+\end{equation}
+Indeed, dualize the maximization of $\sum_{uv}(z_u+z_v)\ell_{uv}$
+and subtract each nonnegative dual variable from $z_u+z_v$.
+The packing polytope and the positive part of the dual unit ball are
+compact and convex. By the minimax theorem~\cite{S}, bounding this maximum uniformly
+in $z$ suffices for Theorem~\ref{frac}. Explicitly, since $r\ge0$,
+\[
+ \min_f\nn{r(f)}_p
+ =\min_f\max_{\substack{z\ge0\\\nn z_q\le1}} z\cdot r(f)
+ =\max_{\substack{z\ge0\\\nn z_q\le1}}\min_f z\cdot r(f).
+\]
+
+\step{The calculation.}
+For feasible $c$ maximize $\sum_e c_ex_e-\tfrac14\sum_v d_v^4$ over
+$x_e\ge0$, where $d_v=\sum_{e\ni v}x_e$. A maximum exists by coercivity
+of the negative objective, using $\sum_v d_v=2\sum_e x_e$. Its
+one-sided derivatives give
+\[
+ A_{uv}=d_u^3+d_v^3-c_{uv}\ge0,\qquad A_{uv}x_{uv}=0.
+\]
+Write $B_T=\sum_{v\in V(T)}d_v^3$. Then $\sum_{e\in T}A_e\ge 2B_T$.
+For $B_T>0$ use the multiplier
+\[
+ w_T=\frac{3}{4B_T}\sum_{uv\in T}
+ x_{uv}(d_u^2+d_v^2)\min_{g\in T\setminus\{uv\}}b_g ,
+\]
+and put $w_T=0$ otherwise. At $e$ with $A_e>0$ we have $x_e=0$.
+Thus every contributing minimum is at most $b_e$. It follows that
+$\sum_{T\ni e}w_T\le b_e$ once we check the unit multiplier bound.
+
+For such an edge $e=uv$ with $A_e>0$, put $a=d_u,b=d_v$. If both vanish
+there is no contribution. Otherwise choose the positive roots
+$\alpha^3+3a^2\alpha=2(a^3+b^3)=\beta^3+3b^2\beta$.
+For $t\ge0$,
+$2(a^3+b^3+t^3)-3\alpha(a^2+t^2)=(t-\alpha)^2(2t+\alpha)$.
+Using this and its counterpart for $b$, the unit multiplier at $uvj$
+is at most $x_{uj}/(2\alpha)+x_{vj}/(2\beta)$. To sum, let
+$P=a/\alpha$, $Q=b/\beta$ and $F(u)=2u^3/(1+3u^2)$. Then
+$F(P)+F(Q)=1$ and $0\le P<2$. Since
+\[
+ F(P)+F(2-P)-1=\frac{3(P-1)^4}{(1+3P^2)(1+3(2-P)^2)}\ge0 ,
+\]
+monotonicity implies $P+Q\le2$. This proves the bound.
+
+\newpage
+\sect{The sharp exponent via active edges}
+As $\sum_e b_e A_e\ge 2\sum_T B_Tw_T$, collecting edge contributions
+yields
+\begin{align}
+ \sum_e b_e c_e
+ &\le\sum_{uv\in E} x_{uv}
+ \big[(D_u-\tfrac32 K_{uv})d_u^2+(D_v-\tfrac32 K_{uv})d_v^2\big]
+ \label{directional}\\
+ &\le \tfrac32\sum_{uv\in E}s_{uv}x_{uv}(d_u^2+d_v^2). \label{cost}
+\end{align}
+Here $\sum_{uv} b_{uv}(d_u^3+d_v^3)=\sum_v D_vd_v^3$ and the factors
+inside $w_T$ vanish whenever $B_T=0$.
+
+\step{A two-point inequality.}
+For $a,b>0$ and $1\le p\le7$ we claim
+\begin{equation}\label{two}
+ (a^2+b^2)^p(a^{p-1}+b^{p-1})
+ \le (a^{-1}+b^{-1})(a^3+b^3)^p .
+\end{equation}
+By homogeneity set $t=a/b$. The ratio of the two sides is
+$\frac{t}{1+t}(1+t^{p-1})((1+t^2)/(1+t^3))^p$, a sum of
+two exponentials of affine functions of $p$, hence convex.
+It suffices to prove $F_p(t)=(1+t)(1+t^3)^p-t(1+t^{p-1})(1+t^2)^p\ge0$
+at the endpoints. We have $F_1(t)=(t-1)^2(t^2+t+1)$ and, by expansion,
+\[
+ F_7(t)=(t-1)^4\Big[140t^9+\sum_{i=0}^8 c_i(t^i+t^{18-i})\Big],
+ \quad (c_i)_{i=0}^8=(1,4,10,20,42,63,91,119,140).
+\]
+
+\step{Sharing the vertex costs.}
+Sum only over active edges $e=uv$ with $x_e>0$. Put $a=d_u$, $b=d_v$,
+both positive. For $p>1$ and $q=p/(p-1)$, H\"older gives
+\[
+ a^3+b^3=c_e\le z_u+z_v\le
+ (z_u^q/a+z_v^q/b)^{1/q}(a^{p-1}+b^{p-1})^{1/p}.
+\]
+Combining with~\eqref{two} and using $s_e\le\min(s_u,s_v)$ gives
+\[
+ s_e(a^2+b^2)\le
+ (s_u^p/a+s_v^p/b)^{1/p}(z_u^q/a+z_v^q/b)^{1/q}.
+\]
+Multiply by $x_e$ and sum by H\"older. Each vertex of positive $d_v$
+pays exactly once since $\sum_{e\ni v}x_e/d_v=1$. Thus
+\[
+ \sum_{uv}x_{uv}s_{uv}(d_u^2+d_v^2)
+ \le\nn{(s_v)}_p\nn z_q\le\nn{(s_v)}_p .
+\]
+At $p=1$, use $a^3+b^3\le2\nn z_\infty$ in~\eqref{two} to get
+$s_e(a^2+b^2)\le(s_u/a+s_v/b)\nn z_\infty$ and sum as before.
+For the refinement at $p=4$, summing $x_ec_e\le x_e(z_u+z_v)$ gives
+$\nn d_4^4\le d\cdot z\le\nn d_4$, hence $\nn d_4\le1$.
+Apply H\"older directly to~\eqref{directional} with the refined
+deficits and $(d_v^3)_v$. This proves Theorem~\ref{frac}.\hfill$\square$
+
+
+\step{Example of the capacity test.}
+In $K_n$, $n\ge7$, allow every triangle and decrease the capacity of
+one edge from one to any number in $[0,1]$. Every $K_e$ is at least
+$n-3\ge2(n-1)/3$, so all demands are met exactly. A global lower
+bound on the smallest capacity would lose this information as that
+capacity tends to zero. This is a sufficient condition for individual
+demand vectors, not a determination of the largest uniform demand box.
+
+\newpage
+\sect{Rounding with a separate allowance at each vertex}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{int}]
+Use the retirement step of Traverso Gianini~\cite[Section 6]{A} and
+the auxiliary pools of Liu~\cite[Section 3]{P}, now of unequal sizes.
+Set $t=\lceil n^{2/3}\rceil$. Repeatedly apply Theorem~\ref{frac}
+with unit capacities for $t$ rounds, retiring a triangle as soon as
+its cumulative weight reaches two. After $j$ rounds every edge lies
+in at most $j/2$ retired triangles. Each $s_v$ therefore increases by
+at most $t/2$ in the process. Every triangle receives at most three
+in total. The average packing $f$ has
+\[
+ f_T\le3/t,\qquad
+ \nn r_p\le\tfrac32\nn{(s_v)}_p+\tfrac34t n^{1/p},
+\]
+by convexity and the triangle inequality. Indeed in round $j+1$
+the norm is at most $\tfrac32(\nn{(s_v)}_p+(j/2)n^{1/p})$.
+Averaging does not require control of where the different round
+solutions place their uncovered load.
+
+Construct a weighted auxiliary $3$-graph with one real vertex per edge
+of $G$ and disjoint pools $P_v$ of $m_v=t+\lceil r_v\rceil$ new vertices.
+Permitted triangles on the real vertices receive their weights $f_T$.
+For each $e=uv$, distribute $1-\ell_e$ equally across the $m_um_v$
+triples consisting of $e$ and one member of each of $P_u,P_v$.
+Every real vertex now has load one and every member of $P_v$ has load
+$r_v/m_v$. Give each triple inside $P_v$ weight
+$(1-r_v/m_v)/\binom{m_v-1}{2}$, so all loads are one.
+We take $n$ large enough that every $m_v\ge3$.
+
+The weighted codegree of two real vertices is at most $3/t$, since
+two distinct graph edges determine at most one triangle. For a real
+and an auxiliary vertex it is at most $1/t$, for vertices from distinct
+pools at most $1/t^2$, and inside $P_v$ at most $2/(m_v-1)$.
+Replace each weight $w$ by $\lfloor Dw\rfloor$ copies, where $D=n^7$.
+There are $O(n^2)$ vertices, so degree losses are $O(n^4)$ and degrees
+are $(1\pm n^{-2})D$. Take $D_2=D_3=4D/t$ for the pair and triple codegree bounds.
+
+Apply Gould--Kelly~\cite[Theorem 1.4]{GK} with uniformity three,
+$B=\sqrt t/2\le\min\{\sqrt{D/D_2},n^2\}$ and a sufficiently small
+fixed $0<\gamma<3\xi$. Monitor each star of real vertices of size
+at least $B$. Each has size at most $n$, and a real vertex lies in at
+most two stars, meeting both $D^{\log D}$ restrictions. The resulting
+matching misses at most $n B^{-1+\gamma}\log^A D=O_\xi(n^{2/3+\xi})$
+vertices per monitored star for a constant $A=A(\gamma)$. The theorem allows
+multiple copies of edges. For triples, its further restriction indexed
+by codegrees of order at least four is empty, and $B\le n^2$ is precisely
+the inverse degree-error constraint in this application. Smaller
+stars satisfy this trivially. After discarding all triples using
+auxiliary vertices, at most $m_v$ additional edges are uncovered at
+$v$, since each consumes a distinct member of $P_v$. Thus
+$\deg_L(v)\le r_v+O_\xi(n^{2/3+\xi})$, proving the norm estimate.
+\end{proof}
+\step{Why use unequal pools?}
+A single pool for all vertices could control total loss, but would let
+it concentrate at one star. Giving every vertex the largest allowance
+would bound the maximum but waste the profile. Here the possible loss
+when deleting auxiliary triples is bounded coordinatewise by the
+actual residual vector plus $t+1$ at every vertex.
+
+\newpage
+\sect{Sharpness and the limitation at high moments}
+\step{Equality.}
+Take $m\ge3$ classes of odd size $q\ge3$, with all cross edges.
+Within each class $\mathbb Z/q\mathbb Z$ join pairs at cyclic distances
+$1,\ldots,h$, where $1\le h\le(q-1)/2$. Write $r=2h$. Permit precisely
+the triangles meeting two classes. The common degree is $(m-1)q+r$.
+Cross edges have $2r$ completions, internal edges $(m-1)q$, so
+$s_v=s=\tfrac23((m-1)q-2r)$. Every packing, even fractional, uses
+at most $nr/2$ triangles by internal-edge capacity. The leave thus has
+mass at least $n((m-1)q-2r)/2=3sn/4$.
+
+Index the classes cyclically. Send each internal edge $\{x,y\}$ to the
+vertex $(x+y)/2$ in the next class. Division by two is well defined,
+and at each endpoint the midpoints are distinct. Each class pair is
+used in at most one direction. Every vertex is the midpoint of exactly
+$h$ edges in the preceding class, one at each distance. Thus all
+internal edges are used and each vertex has leave degree
+$(m-1)q-2r=3s/2$. The mass bound and the power-mean inequality show
+optimality in every norm. Taking $m=4,r=q-1$ gives complete graphs
+with $s$ linear in $n$. Taking $m=3$ and $q-r$ odd of order $q^{9/10}$
+gives sublinear deficits dominating the rounding error for small $\xi$.
+
+\step{Why not the maximum degree?}
+Let $x\in(1,3/2)$ be rational. Take an independent set of size $a$ and
+a set of size $xa$ inducing an $(x-1)a$-regular graph. Include all
+cross edges and allow only triangles using one internal edge. Choose
+$a$ a sufficiently divisible integer so an even-degree circulant works.
+Every degree is $xa$, and the two completion counts are $(x-1)a$ and
+$a$, so $s_v=(1-x/3)a$. At most $x(x-1)a^2/2$ triangles can be used,
+leaving cross mass at least $x(2-x)a^2$. Each side therefore has mean
+residual degree at least $x(2-x)a$ and $(2-x)a$, respectively.
+The ratio of the residual $p$-norm to $\tfrac32\nn{(s_v)}_p$ is at least
+\[
+ R_p(x)=\frac{2(2-x)}{3-x}\left(\frac{x^p+x}{1+x}\right)^{1/p}.
+\]
+For finite $p$, at $x=1$, $\log R_p$ and its derivative vanish and its second derivative
+is $(p-7)/4$. Thus $p>7$ gives counterexamples even with an $o(n)$
+error in the normalized norm. Taking rational $x\to3-\sqrt3$, the maximum-degree
+coefficient must be at least $12-6\sqrt3>3/2$.
+
+\begin{thebibliography}{6}
+\footnotesize
+\bibitem{L} Q. Liu, \emph{A sharp local criterion for fractional triangle decompositions},
+\href{https://doi.org/10.5281/zenodo.25820617}{v1.3.0}, Sections 2--3.
+\bibitem{P} Q. Liu, \emph{A sharp two-thirds threshold for partial Steiner triple systems},
+\href{https://doi.org/10.5281/zenodo.25839191}{v1.0.0}, Sections 2--3.
+\bibitem{D} J. P. Traverso Gianini, \emph{Sharp demand bounds for fractional triangle decompositions
+in dense simplicial complexes}, \href{https://doi.org/10.5281/zenodo.25852581}{Paper D}, Lemma 2.1.
+\bibitem{A} J. P. Traverso Gianini, \emph{Integral triangle decompositions in dense simplicial
+complexes}, \href{https://doi.org/10.5281/zenodo.24611003}{Paper A}, Section 6.
+\bibitem{GK} S. Gould and T. Kelly, \emph{Advancing the R\"odl Nibble: New bounds on matchings and
+the list chromatic index of hypergraphs}, \href{https://arxiv.org/abs/2511.11375v1}{arXiv:2511.11375v1}.
+\bibitem{S} M. Sion, \href{https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf}{On general minimax theorems}, Pacific J. Math. 8 (1958), 171--176, Theorem 3.4.
+\end{thebibliography}
+\noindent{\footnotesize OpenAI tools assisted with discovery, proofs, checks and writing. The multiplier and rounding
+adapt the cited \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} arguments;
+the capacity credits and two-point estimate are developed here.
+\copyright\ 2027 Qingyong Liu. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{document}

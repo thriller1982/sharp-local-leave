@@ -1,0 +1,20 @@
+{
+  "title": "Sharp local deficit bounds for triangle packings",
+  "description": "For a graph with prescribed allowed triangles and arbitrary nonnegative edge capacities, we bound the residual degrees of a fractional triangle packing by local deficits in the available completions. For each p from 1 through 7, a packing exists whose residual degree vector has p-norm at most 3/2 times the p-norm of the deficit vector. The factor is optimal, and every p above 7 admits counterexamples even with unit capacities. For unit capacities the same leading bound holds for edge-disjoint triangles with a lower-order additive error on the dense scale.",
+  "creators": [
+    {
+      "name": "Liu, Qingyong",
+      "orcid": "0009-0005-9968-512X"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "version": "v1.0.0",
+  "keywords": [
+    "fractional triangle packing",
+    "local deficits",
+    "sharp inequalities",
+    "hypergraph matchings"
+  ]
+}
