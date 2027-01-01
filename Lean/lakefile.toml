@@ -1,6 +1,6 @@
 name = "sharp-local-leave"
 version = "0.1.0"
-defaultTargets = ["Complete", "Directional", "Rounds", "Witness"]
+defaultTargets = ["Complete", "Directional", "Rounds", "Witness", "GraphTheorem", "Cyclic", "Unconditional"]
 
 [[require]]
 name = "mathlib"
@@ -59,3 +59,42 @@ name = "Rounding"
 
 [[lean_lib]]
 name = "Rounds"
+
+[[lean_lib]]
+name = "Auxiliary"
+
+[[lean_lib]]
+name = "PoolMatching"
+
+[[lean_lib]]
+name = "Pools"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Integer"
+
+[[lean_lib]]
+name = "GraphTheorem"
+
+[[lean_lib]]
+name = "Cyclic"
+
+[[lean_lib]]
+name = "Freedman"
+
+[[lean_lib]]
+name = "NibbleExpect"
+
+[[lean_lib]]
+name = "NibbleStep"
+
+[[lean_lib]]
+name = "NibbleIter"
+
+[[lean_lib]]
+name = "Unconditional"
