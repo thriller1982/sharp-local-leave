@@ -209,7 +209,7 @@ private theorem recover {p q : ℝ} (hpq : p.HolderConjugate q) (hp : 1 ≤ p)
   exact (Real.rpow_lt_rpow_of_exponent_lt hn' (show 1 / q < 1 by
     rw [div_lt_one hq]; exact hq1)).not_ge (by rw [Real.rpow_one]; exact le)
 /-- Vertex residuals count half the incident directed mass. -/
-public noncomputable def residual (b : E → ℝ) (w : T → ℝ) (v : V) : ℝ :=
+@[expose] public noncomputable def residual (b : E → ℝ) (w : T → ℝ) (v : V) : ℝ :=
   (G.tailSum (fun e => b e - G.edgeLoad w e) v +
    G.headSum (fun e => b e - G.edgeLoad w e) v) / 2
 

@@ -1,3 +1,4 @@
+import Obstruction
 import Witness
 import Packing
 import Exact
@@ -29,3 +30,6 @@ import Endpoint
 #print axioms FractionalTripartite.DirectedTriangles.sharp_packing
 #print axioms FractionalTripartite.DirectedTriangles.attained
 #print axioms FractionalTripartite.DirectedTriangles.factor_optimal
+
+#print axioms LocalLeave.obstruction
+#print axioms LocalLeave.mean_obstruction

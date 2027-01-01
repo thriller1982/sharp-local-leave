@@ -19,3 +19,5 @@ The main declaration is `FractionalTripartite.DirectedTriangles.sharp_packing` i
 The formal proof replaces the minimax argument with a squared-distance separation proof in Separation.lean. Packing.lean builds a price-dependent residual, then uses separation to find one packing that satisfies all the normalized tests. The proof treats a zero deficit vector separately. Witness.lean proves optimality over the unrestricted class by using the two orientations of a single edge.
 
 The stronger complete-graph equality construction, the directional refinement at p = 4, the full finite graph counterexample family for p > 7 and integer rounding are outside these declarations.
+
+Obstruction.lean proves that for every real p > 7 there exists a rational ratio strictly between 1 and 3/2 where the two forced means violate the target moment bound. This is the analytic step in the obstruction. Constructing the corresponding graph and proving its incidence counts are separate obligations.
