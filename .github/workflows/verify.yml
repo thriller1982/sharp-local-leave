@@ -27,5 +27,5 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
-          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.txt")" -eq 7
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.txt")" -eq 9
           ! grep -E 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/axioms.txt"

@@ -8,3 +8,5 @@ import Endpoint
 #print axioms FractionalTripartite.DirectedTriangles.credit_iff
 #print axioms FractionalTripartite.DirectedTriangles.credit_dual
 #print axioms LocalLeave.interpolate
+#print axioms LocalLeave.edge_bound
+#print axioms LocalLeave.edge_bound_one
