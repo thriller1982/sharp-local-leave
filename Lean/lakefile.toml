@@ -1,6 +1,6 @@
 name = "sharp-local-leave"
 version = "0.1.0"
-defaultTargets = ["Cut", "Obstruction", "Witness"]
+defaultTargets = ["Complete", "Directional", "Rounds", "Witness"]
 
 [[require]]
 name = "mathlib"
@@ -47,3 +47,15 @@ name = "Obstruction"
 
 [[lean_lib]]
 name = "Cut"
+
+[[lean_lib]]
+name = "Directional"
+
+[[lean_lib]]
+name = "Complete"
+
+[[lean_lib]]
+name = "Rounding"
+
+[[lean_lib]]
+name = "Rounds"

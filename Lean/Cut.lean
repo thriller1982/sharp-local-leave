@@ -15,28 +15,38 @@ private theorem moment {n : ℕ} (hn : 0 < (n : ℝ)) (r : Fin n → ℝ)
   have h1 : t ≤ (n:ℝ)⁻¹ * ∑ i, r i := (le_inv_mul_iff₀ hn).mpr h
   exact (le_inv_mul_iff₀ hn).mp ((Real.rpow_le_rpow ht h1 (by linarith)).trans H)
 
+private theorem sizes (x : ℚ) (hx : 1 < (x:ℝ)) (hx' : (x:ℝ) < 3/2) (k : ℕ) :
+    ∃ a b : ℕ, k ≤ a ∧ Even b ∧ 0 < (a:ℝ) ∧ (a:ℝ) < b ∧ (b:ℝ) < 3/2*a ∧
+      (x:ℝ)*a = b := by
+  let m := 2*(k+1)
+  let a := x.den*m
+  let b := x.num.natAbs*m
+  have ha : 0 < (a:ℝ) := by have := x.den_pos; unfold a m; positivity
+  have rat : (x:ℝ) = (b:ℝ)/a := by
+    have hn : 0 ≤ x.num := Rat.num_nonneg.mpr (by exact_mod_cast (show 0 ≤ (x:ℝ) by linarith))
+    unfold b a
+    rw [Nat.cast_mul _ m,Nat.cast_mul x.den m,mul_div_mul_right _ _ (by unfold m; positivity : (m:ℝ) ≠ 0)]
+    rw [Rat.cast_def, ← Int.cast_natCast x.num.natAbs, Int.natCast_natAbs, abs_of_nonneg hn]
+  have eq : (x:ℝ)*a = b := (eq_div_iff ha.ne').mp rat
+  have h1 : (a:ℝ) < b := by nlinarith
+  have hb : 0 < (b:ℝ) := ha.trans h1
+  refine ⟨a,b,by have := Nat.le_mul_of_pos_left m x.den_pos; exact (show k ≤ m by unfold m; omega).trans this,by unfold b m; exact ⟨x.num.natAbs*(k+1),by ring⟩,ha,h1,by nlinarith,eq⟩
+
 /-- The cross-edge residuals alone force a strict violation. Cross capacities
 are 1/a. Each internal edge can consume at most twice its capacity across
 the cut, so a valid packing satisfies the stated total-load bound. -/
-public theorem finite_cut (p : ℝ) (hp : 7 < p) :
-    ∃ a b : ℕ, 0 < (a:ℝ) ∧ (a:ℝ) < b ∧ (b:ℝ) < 3/2*a ∧
+private theorem scaled_cut (p : ℝ) (hp : 7 < p) (k : ℕ) :
+    ∃ a b : ℕ, k ≤ a ∧ Even b ∧ 0 < (a:ℝ) ∧ (a:ℝ) < b ∧ (b:ℝ) < 3/2*a ∧
       ∀ L : Fin a → Fin b → ℝ, (∀ i j, L i j ≤ 1/(a:ℝ)) →
         (∑ i, ∑ j, L i j) ≤ (b:ℝ)*(b/a-1) →
         ((a:ℝ)+b)*((3/2)*(1-(b:ℝ)/a/3))^p <
         (∑ i, (∑ j, (1/(a:ℝ) - L i j))^p) +
         ∑ j, (∑ i, (1/(a:ℝ) - L i j))^p := by
   obtain ⟨x,hx,hx',gap⟩ := mean_obstruction p hp
-  let a := x.den
-  let b := x.num.natAbs
-  have ha : 0 < (a:ℝ) := by exact_mod_cast x.den_pos
-  have rat : (x:ℝ) = (b:ℝ)/a := by
-    have hn : 0 ≤ x.num := Rat.num_nonneg.mpr (by exact_mod_cast (show 0 ≤ (x:ℝ) by linarith))
-    unfold b a
-    rw [Rat.cast_def, ← Int.cast_natCast x.num.natAbs, Int.natCast_natAbs, abs_of_nonneg hn]
-  have eq : (x:ℝ)*a = b := (eq_div_iff ha.ne').mp rat
-  have h1 : (a:ℝ) < b := by nlinarith
+  obtain ⟨a,b,hk,ev,ha,h1,h2',eq⟩ := sizes x hx hx' k
+  have rat := (eq_div_iff ha.ne').mpr eq
   have hb : 0 < (b:ℝ) := ha.trans h1
-  refine ⟨a,b,ha,h1,by nlinarith,?_⟩
+  refine ⟨a,b,hk,ev,ha,h1,h2',?_⟩
   intro L cap cost
   rw [← rat] at cost ⊢
   let R (i : Fin a) (j : Fin b) := 1/(a:ℝ) - L i j
@@ -55,6 +65,19 @@ public theorem finite_cut (p : ℝ) (hp : 7 < p) :
   have h := mul_lt_mul_of_pos_left gap ha
   rw [← mul_assoc,mul_add (a:ℝ) 1, mul_one, mul_comm (a:ℝ) (x:ℝ),eq] at h
   nlinarith only [h,congrArg (fun t : ℝ => t * (2-(x:ℝ))^p) eq]
+
+/-- The cross-edge residuals alone force a strict violation. Cross capacities
+are 1/a. Each internal edge can consume at most twice its capacity across
+the cut, so a valid packing satisfies the stated total-load bound. -/
+public theorem finite_cut (p : ℝ) (hp : 7 < p) :
+    ∃ a b : ℕ, 0 < (a:ℝ) ∧ (a:ℝ) < b ∧ (b:ℝ) < 3/2*a ∧
+      ∀ L : Fin a → Fin b → ℝ, (∀ i j, L i j ≤ 1/(a:ℝ)) →
+        (∑ i, ∑ j, L i j) ≤ (b:ℝ)*(b/a-1) →
+        ((a:ℝ)+b)*((3/2)*(1-(b:ℝ)/a/3))^p <
+        (∑ i, (∑ j, (1/(a:ℝ) - L i j))^p) +
+        ∑ j, (∑ i, (1/(a:ℝ) - L i j))^p := by
+  obtain ⟨a,b,_,_,ha,hb,hc,H⟩ := scaled_cut p hp 0
+  exact ⟨a,b,ha,hb,hc,H⟩
 
 /-- Two-block model with independent left side and all triangles of type ABB.
 The value w i j k is the triangle weight at i and the unordered pair {j,k}.
@@ -113,5 +136,137 @@ public theorem block_deficit (a b d : ℝ) (ha : 0 < a)
   · rw [max_eq_right (by linarith : 0 ≤ 2/3*(b/a)-(b/a-1))]
     ring
   · exact max_eq_left (by linarith)
+
+
+/-- A simple regular bipartite graph, encoded by its zero-one matrix.
+Each shift pairs (colour, i) with (!colour, shift - i). -/
+private theorem regular {b d : ℕ} (hb : 0 < b) (even : Even b) (hd : 2*d ≤ b) :
+    ∃ A : Fin b → Fin b → ℝ, (∀ i j, A i j = 0 ∨ A i j = 1) ∧
+      (∀ i, A i i = 0) ∧ (∀ i j, A i j = A j i) ∧ (∀ i, ∑ j, A i j = d) := by
+  obtain ⟨m, rfl⟩ := even
+  have : NeZero m := ⟨by omega⟩
+  let e : Fin (m+m) ≃ Bool × Fin m := Fintype.equivOfCardEq (by simp; omega)
+  let shift : Fin d → Fin m := Fin.castLE (by omega)
+  let N (i : Fin (m+m)) := univ.image (fun k => e.symm (!(e i).1, shift k - (e i).2))
+  have adj (i j) : j ∈ N i ↔ (e j).1 = (!(e i).1) ∧ ∃ k, shift k = (e j).2 + (e i).2 := by
+    simp only [N,mem_image,mem_univ,true_and,Equiv.symm_apply_eq,Prod.ext_iff,sub_eq_iff_eq_add]
+    constructor
+    · rintro ⟨k,h,hk⟩
+      exact ⟨h.symm,k,hk⟩
+    · rintro ⟨h,k,hk⟩
+      exact ⟨k,h.symm,hk⟩
+  refine ⟨fun i j => if j ∈ N i then 1 else 0,fun i j => by dsimp; split <;> simp,?_,?_,?_⟩
+  · intro i
+    simp [adj]
+  · intro i j
+    have h : j ∈ N i ↔ i ∈ N j := by
+      rw [adj,adj,add_comm (e j).2]
+      cases (e i).1 <;> cases (e j).1 <;> simp
+    simp only [h]
+  · intro i
+    have inj : Function.Injective (fun k => e.symm (!(e i).1, shift k - (e i).2)) := by
+      intro k l h
+      have he : shift k = shift l := sub_left_inj.mp (congrArg Prod.snd (e.symm.injective h))
+      exact Fin.ext (congrArg (fun z : Fin m => z.val) he)
+    have h : (N i).card = d := by unfold N; rw [ Finset.card_image_of_injective _ inj]; simp
+    simp [h]
+
+/-- Arbitrarily large unit-capacity counterexamples. A records the internal
+edges. The cross loads of triangles i,j,k are summed over k. -/
+public theorem unit_obstruction (p : ℝ) (hp : 7 < p) (k : ℕ) :
+    ∃ a b : ℕ, k ≤ a ∧ 0 < (a:ℝ) ∧ (a:ℝ) < b ∧ (b:ℝ) < 3/2*a ∧
+      ∃ A : Fin b → Fin b → ℝ, (∀ i j, A i j = 0 ∨ A i j = 1) ∧
+      (∀ i, A i i = 0) ∧ (∀ i j, A i j = A j i) ∧ (∀ i, ∑ j, A i j = (b:ℝ)-a) ∧
+      (∀ j, max 0 (2/3*(b:ℝ) - ∑ l, A j l) = a - (b:ℝ)/3) ∧
+      max 0 (2/3*(b:ℝ) - a) = 0 ∧
+      ∀ w : Fin a → Fin b → Fin b → ℝ,
+      (∀ i j, ∑ l, w i j l ≤ 1) → (∀ j l, ∑ i, w i j l ≤ A j l) →
+        ((a:ℝ)+b)*((3/2)*(a-(b:ℝ)/3))^p <
+        (∑ i, (∑ j, (1 - ∑ l, w i j l))^p) +
+        ∑ j, (∑ i, (1 - ∑ l, w i j l))^p := by
+  obtain ⟨a,b,hk,ev,ha,hb,hc,H⟩ := scaled_cut p hp k
+  have ab : a < b := by exact_mod_cast hb
+  have ba : 2*b < 3*a := by exact_mod_cast (show 2*(b:ℝ)<3*a by linarith)
+  obtain ⟨A,bit,diag,sym,deg⟩ := regular (b := b) (d := b-a) (by omega) ev (by omega)
+  simp only [Nat.cast_sub ab.le] at deg
+  refine ⟨a,b,hk,ha,hb,hc,A,bit,diag,sym,deg,fun j => ?_,max_eq_left (by linarith),?_⟩
+  · rw [deg,max_eq_right (by linarith : 0 ≤ 2/3*(b:ℝ)-(b-a))]
+    ring
+  intro w cap pairs
+  let L (i j) := ∑ l, w i j l
+  have tot : (∑ i, ∑ j, L i j) ≤ (b:ℝ)*(b-a) := by
+    rw [sum_comm]
+    have row (j) : ∑ i, L i j ≤ (b:ℝ)-a := by
+      unfold L
+      rw [sum_comm,← deg j]
+      exact sum_le_sum fun l _ => pairs j l
+    simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] using sum_le_sum (s := univ) (fun j _ => row j)
+  have bound := H (fun i j => L i j/a)
+    (fun i j => div_le_div_of_nonneg_right (cap i j) ha.le) (by
+      simp only [← sum_div]
+      exact (div_le_div_of_nonneg_right tot ha.le).trans_eq (by field_simp))
+  have scale : 1-(b:ℝ)/a/3 = (a-(b:ℝ)/3)/a := by field_simp
+  rw [scale,← mul_div_assoc] at bound
+  simp only [← sub_div,← sum_div] at bound
+  have row0 (i) : 0 ≤ ∑ j, (1-L i j) := sum_nonneg fun j _ => sub_nonneg.mpr (cap i j)
+  have col0 (j) : 0 ≤ ∑ i, (1-L i j) := sum_nonneg fun i _ => sub_nonneg.mpr (cap i j)
+  simp_rw [Real.div_rpow (by linarith : 0 ≤ 3/2*((a:ℝ)-b/3)) ha.le,
+    fun i => Real.div_rpow (row0 i) ha.le,fun j => Real.div_rpow (col0 j) ha.le,
+    ← sum_div,← add_div,← mul_div_assoc] at bound
+  exact (div_lt_div_iff_of_pos_right (Real.rpow_pos_of_pos ha p)).mp bound
+
+
+/-- The optimum forced by the left mean in the maximum-degree problem.
+Every smaller constant fails on arbitrarily large unit examples. -/
+public theorem maximum_obstruction (C : ℝ) (hC : C < 12-6*Real.sqrt 3) (k : ℕ) :
+    ∃ a b : ℕ, k ≤ a ∧ 0 < (a:ℝ) ∧ (a:ℝ) < b ∧ (b:ℝ) < 3/2*a ∧
+      ∃ A : Fin b → Fin b → ℝ, (∀ i j, A i j = 0 ∨ A i j = 1) ∧
+      (∀ i, A i i = 0) ∧ (∀ i j, A i j = A j i) ∧ (∀ i, ∑ j, A i j = (b:ℝ)-a) ∧
+      (∀ j, max 0 (2/3*(b:ℝ) - ∑ l, A j l) = a - (b:ℝ)/3) ∧
+      max 0 (2/3*(b:ℝ) - a) = 0 ∧
+      ∀ w : Fin a → Fin b → Fin b → ℝ,
+      (∀ j l, ∑ i, w i j l ≤ A j l) →
+        ∃ i, C*(a-(b:ℝ)/3) < ∑ j, (1 - ∑ l, w i j l) := by
+  let x₀ := 3-Real.sqrt 3
+  have sq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
+  have nn := Real.sqrt_nonneg 3
+  have lo : 1 < x₀ := by unfold x₀; nlinarith
+  have hi : x₀ < 3/2 := by unfold x₀; nlinarith
+  have h : C*(1-x₀/3) < x₀*(2-x₀) := by
+    refine (mul_lt_mul_of_pos_right hC (by linarith : 0 < 1-x₀/3)).trans_eq ?_
+    unfold x₀
+    nlinarith
+  have op : IsOpen {x : ℝ | C*(1-x/3) < x*(2-x)} := isOpen_lt (by fun_prop) (by fun_prop)
+  obtain ⟨ε,he,hε⟩ := Metric.isOpen_iff.mp op x₀ h
+  obtain ⟨x,hx,hx'⟩ := exists_rat_btwn (lt_min hi (show x₀ < x₀+ε by linarith))
+  have ok : C*(1-(x:ℝ)/3) < (x:ℝ)*(2-x) := hε (by
+    rw [Metric.mem_ball,Real.dist_eq,abs_of_pos (sub_pos.mpr hx)]
+    linarith [(lt_min_iff.mp hx').2])
+  obtain ⟨a,b,hk,ev,ha,hb,hc,eq⟩ := sizes x (lo.trans hx) (lt_min_iff.mp hx').1 k
+  have ab : a < b := by exact_mod_cast hb
+  have ba : 2*b < 3*a := by exact_mod_cast (show 2*(b:ℝ)<3*a by linarith)
+  obtain ⟨A,bit,diag,sym,deg⟩ := regular (b := b) (d := b-a) (by omega) ev (by omega)
+  simp only [Nat.cast_sub ab.le] at deg
+  refine ⟨a,b,hk,ha,hb,hc,A,bit,diag,sym,deg,fun j => ?_,max_eq_left (by linarith),?_⟩
+  · rw [deg,max_eq_right (by linarith : 0 ≤ 2/3*(b:ℝ)-(b-a))]
+    ring
+  intro w pairs
+  let L (i j) := ∑ l, w i j l
+  have tot : (∑ i, ∑ j, L i j) ≤ (b:ℝ)*(b-a) := by
+    rw [sum_comm]
+    have row (j) : ∑ i, L i j ≤ (b:ℝ)-a := by
+      unfold L
+      rw [sum_comm,← deg j]
+      exact sum_le_sum fun l _ => pairs j l
+    simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] using sum_le_sum (s := univ) (fun j _ => row j)
+  by_contra! no
+  have up := sum_le_sum (s := univ) (fun i _ => no i)
+  change (∑ i, ∑ j, (1-L i j)) ≤ ∑ _i : Fin a, C*(a-(b:ℝ)/3) at up
+  simp only [sum_sub_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one] at up
+  have gap : C*((a:ℝ)-b/3) < (b:ℝ)*(2-x) := by
+    rw [← eq]
+    nlinarith only [mul_lt_mul_of_pos_right ok ha]
+  have hgap := mul_lt_mul_of_pos_left gap ha
+  nlinarith only [up,tot,hgap,congrArg (fun z : ℝ => (b:ℝ)*z) eq]
 
 end LocalLeave

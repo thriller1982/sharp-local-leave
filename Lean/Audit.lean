@@ -1,3 +1,7 @@
+import Complete
+import Directional
+import Rounds
+import Rounding
 import Cut
 import Obstruction
 import Witness
@@ -7,6 +11,7 @@ import SharpDual
 import Interpolation
 import Deficit
 import Endpoint
+
 #print axioms FractionalTripartite.DirectedTriangles.deficit_dual
 #print axioms FractionalTripartite.DirectedTriangles.weighted_dual
 #print axioms LocalLeave.endpoint_one
@@ -38,3 +43,17 @@ import Endpoint
 #print axioms LocalLeave.finite_cut
 #print axioms LocalLeave.block_obstruction
 #print axioms LocalLeave.block_deficit
+
+#print axioms FractionalTripartite.DirectedTriangles.directional_packing
+#print axioms FractionalTripartite.DirectedTriangles.capped_packing
+#print axioms LocalLeave.unit_obstruction
+#print axioms LocalLeave.Complete.lower
+#print axioms LocalLeave.Complete.moment_lower
+#print axioms LocalLeave.Complete.attained_complete
+#print axioms LocalLeave.Rounding.retirement
+#print axioms LocalLeave.Rounding.retired_count
+#print axioms LocalLeave.Rounding.average
+#print axioms LocalLeave.Rounding.pool
+#print axioms LocalLeave.Rounding.floor_loss
+#print axioms LocalLeave.Rounding.deletion
+#print axioms LocalLeave.maximum_obstruction

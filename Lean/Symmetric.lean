@@ -27,13 +27,13 @@ public structure Reversal where
   (insert 0 (univ.image (fun e => if G.tail e = v ∨ G.head e = v then G.shortfall b e else 0))).max'
     (insert_nonempty _ _)
 
-private theorem rev_sum (R : G.Reversal) (f : E → ℝ) (v : V) :
+public theorem rev_sum (R : G.Reversal) (f : E → ℝ) (v : V) :
     G.headSum f v = G.tailSum (fun e => f (R.arc e)) v := by
   unfold headSum tailSum
   rw [← Equiv.sum_comp R.arc (fun e => if G.tail e = v then f (R.arc e) else 0)]
   simp only [R.tail,R.invol]
 
-private theorem rev_load (R : G.Reversal) (w : T → ℝ) (e : E) :
+public theorem rev_load (R : G.Reversal) (w : T → ℝ) (e : E) :
     G.edgeLoad (fun t => w (R.face t)) e = G.edgeLoad w (R.arc e) := by
   let f (i : E) : ℝ := if i=e then 1 else 0
   have hf (i) : f (R.arc i) = if i=R.arc e then 1 else 0 := by

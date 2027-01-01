@@ -21,11 +21,18 @@ jobs:
           use-mathlib-cache: "true"
           use-github-cache: "false"
           build: "true"
-          build-args: "Witness Obstruction Cut"
+          build-args: "Witness Complete Directional Rounds"
       - name: Audit dependencies
         working-directory: Lean
         run: |
           set -euo pipefail
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
-          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.txt")" -eq 29
-          ! grep -E 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.txt")" -eq 42
+          python3 - "$RUNNER_TEMP/axioms.txt" <<'PY'
+          import pathlib, re, sys
+          text = pathlib.Path(sys.argv[1]).read_text()
+          deps = re.findall(r"depends on axioms: \[([^\]]*)\]", text)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          if len(deps) != 42 or any(set(d.replace(",", " ").split()) - allowed for d in deps):
+              sys.exit("Incomplete audit or unexpected axiom")
+          PY
